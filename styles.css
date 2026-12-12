@@ -893,3 +893,9 @@ footer {
 .steps { padding-left: 22px; margin: 0; max-width: 820px; }
 .steps li { font-size: 16px; line-height: 1.6; color: var(--ink-2); margin: 0 0 10px; }
 .steps b { color: var(--ink); }
+.pd-deliv-text { font-size: 15px; line-height: 1.6; color: var(--ink-2); margin: 0 0 12px; }
+.pd-deliv { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pd-deliv th, .pd-deliv td { text-align: left; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pd-deliv th { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.pd-deliv th a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.pd-deliv td { color: var(--ink-2); }

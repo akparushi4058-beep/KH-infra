@@ -167,7 +167,9 @@ def faqs(p):
          f'The price depends on the model, configuration and delivery location. WhatsApp or call us on {PHONE_1_LABEL} '
          f'and we will share today\'s price.'),
         (f'Do you deliver the {name} outside Jaipur?',
-         'Yes. We deliver across India from our facility in Jaipur, Rajasthan.'),
+         'Yes. We dispatch the same day from our facility in Jaipur to sites across Rajasthan, including '
+         + ', '.join(c['name'] for c in catalog.get('cities', [])) +
+         ', and across India. Freight is charged on actuals.'),
         (f'What else is the {name} called?', 'It is also known as ' + ', '.join(p['aliases']) + '.'),
         ('Can I see the machine before buying?',
          'Yes. Visit us at H1/2200, RIICO Industrial Area, Ramchandrapura, Jaipur 302022. Call ahead so we can have the '
@@ -177,6 +179,20 @@ def faqs(p):
 
 def short_specs(p, n=2):
     return ', '.join(f'{k} {v}' for k, v in list(p['specs'].items())[:n] if '~' not in v)
+
+
+def delivery_block(p):
+    cities = catalog.get('cities', [])
+    if not cities:
+        return ''
+    rows = ('<tr><th>Jaipur</th><td>Our factory, RIICO Ramchandrapura</td><td>Visit us or same-day dispatch</td></tr>'
+            + ''.join(f'<tr><th><a href="/{c["slug"]}/">{esc(c["name"])}</a></th><td>~{c["km"]} km from Jaipur</td>'
+                      f'<td>Same-day dispatch</td></tr>' for c in cities))
+    return (f'<h2>Delivery across Rajasthan</h2>'
+            f'<p class="pd-deliv-text">We make the {esc(p["name"])} at our factory in Jaipur and deliver it to sites across '
+            f'Rajasthan and India. Freight is charged on actuals. Our technician can visit your site, or guide your operator '
+            f'over a video call.</p>'
+            f'<table class="pd-deliv">{rows}</table>')
 
 
 def product_page(p):
@@ -241,6 +257,7 @@ def product_page(p):
       </div>
       <h2>Questions</h2>
       <div class="pd-faq">{''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq_list)}</div>
+      {delivery_block(p)}
     </div>
   </div>
 </main>
