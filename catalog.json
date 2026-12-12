@@ -769,5 +769,77 @@
       "Shrey Infra Projects",
       "Dhinwa Construction"
     ]
-  }
+  },
+  "cities": [
+    {
+      "slug": "construction-machinery-udaipur",
+      "name": "Udaipur",
+      "hindi": "उदयपुर",
+      "km": 395,
+      "work": "Udaipur's construction is led by hotels, resorts and villas around the lakes and on the Aravalli hills, along with housing, commercial complexes and road work across the district.",
+      "fit": "Hill and lake-side sites leave little room for cranes, so contractors lean on monkey hoists, monkey lifts and suspended platforms for lifting and facade work, with bar bending and cutting machines for the RCC frame.",
+      "picks": [
+        "monkey-hoist-crane-clutch-winch",
+        "monkey-lift-500-kg",
+        "suspended-platform-zlp-800",
+        "bar-bending-machine-gw42"
+      ]
+    },
+    {
+      "slug": "construction-machinery-jodhpur",
+      "name": "Jodhpur",
+      "hindi": "जोधपुर",
+      "km": 335,
+      "work": "Jodhpur keeps contractors busy with residential colonies, institutional and hospital buildings, industrial units and highway work, plus large solar projects in the surrounding district.",
+      "fit": "Most sites here are RCC-heavy, so bar bending, bar cutting and ring making machines are in daily use, alongside concrete mixers and compactors for foundations and roads.",
+      "picks": [
+        "bar-bending-machine-gw52",
+        "bar-cutting-machine-gq-42",
+        "ring-making-machine",
+        "concrete-mixer-hydraulic-hopper"
+      ]
+    },
+    {
+      "slug": "construction-machinery-bikaner",
+      "name": "Bikaner",
+      "hindi": "बीकानेर",
+      "km": 330,
+      "work": "Bikaner's work ranges from housing and commercial buildings in the city to roads, canal-area projects and large solar parks across the district's open, sandy terrain.",
+      "fit": "Sandy soil makes compaction important, so earth rammers, plate compactors and walk-behind rollers go out alongside mixers and rebar machines for foundations and plant structures.",
+      "picks": [
+        "earth-rammer-compactor",
+        "plate-compactor",
+        "walk-behind-double-drum-roller",
+        "concrete-mixer-1-1-5-bag"
+      ]
+    },
+    {
+      "slug": "construction-machinery-jaisalmer",
+      "name": "Jaisalmer",
+      "hindi": "जैसलमेर",
+      "km": 560,
+      "work": "Jaisalmer's sites are spread out: wind and solar projects, defence and government construction, roads, and hotels and resorts serving tourism around the city and the dunes.",
+      "fit": "Remote sites need machines that run without fuss far from a workshop, so contractors pick sturdy rebar machines, diesel-friendly mixers and compactors, and keep the number for video-call support handy.",
+      "picks": [
+        "bar-cutting-machine-gq-40",
+        "bar-bending-machine-gw42",
+        "concrete-mixer-1-1-5-bag",
+        "earth-rammer-compactor"
+      ]
+    },
+    {
+      "slug": "construction-machinery-bhilwara",
+      "name": "Bhilwara",
+      "hindi": "भीलवाड़ा",
+      "km": 250,
+      "work": "Bhilwara, Rajasthan's textile city, builds a steady stream of mills, factory sheds and warehouses, along with housing, commercial buildings and road work.",
+      "fit": "Factory and warehouse floors call for power floaters, groove cutters and plate compactors, while the frames and boundary walls keep bar bending machines, mixers and monkey hoists busy.",
+      "picks": [
+        "power-floater-machine",
+        "concrete-groove-cutter",
+        "bar-bending-machine-gw42",
+        "concrete-mixer-hydraulic-hopper"
+      ]
+    }
+  ]
 }

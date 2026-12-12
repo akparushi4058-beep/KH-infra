@@ -363,6 +363,113 @@ def about_page():
 '''
 
 
+CITIES = catalog.get('cities', [])
+BY_SLUG = {p['slug']: p for p in PRODUCTS}
+
+
+def city_faqs(ct):
+    city = ct['name']
+    return [
+        (f'Do you deliver construction machines to {city}?',
+         f'Yes. We deliver every machine in our range to {city}, from bar bending and cutting machines to monkey hoists, '
+         f'suspended platforms, concrete mixers and compactors.'),
+        (f'How fast can a machine be dispatched to {city}?',
+         f'Machines in stock are dispatched from our Jaipur facility the same day you confirm the order. {city} is about '
+         f'{ct["km"]} km from Jaipur by road; we confirm the expected arrival date when we book the transport.'),
+        (f'What are the freight charges to {city}?',
+         'Freight is charged on actuals, depending on the machine, its weight and the transporter. We share the freight '
+         'amount with the quotation, before you pay.'),
+        (f'Who installs and services the machine in {city}?',
+         f'We can send our technician from Jaipur to your site in {city} for installation, training or repairs. For quicker '
+         f'help we also guide your operator over a video call.'),
+        (f'What is the price of a machine delivered to {city}?',
+         f'Prices depend on the model and configuration, plus freight to {city}. WhatsApp or call {PHONE_1_LABEL} '
+         f'and we will share today\'s price with the freight amount.'),
+    ]
+
+
+def city_page(ct):
+    city, path = ct['name'], f"/{ct['slug']}/"
+    title = f'Construction Machinery in {city} – Bar Bending Machine, Monkey Hoist, Mixer | {BRAND}'
+    description = (f'Bar bending and cutting machines, monkey hoists, suspended platforms, concrete mixers and compactors '
+                   f'delivered to {city}. Same-day dispatch from Jaipur, technician visits and video-call support. '
+                   f'Call {PHONE_1_LABEL}.')
+    crumb_html, crumb_schema = crumbs([('Home', '/'), (f'Delivery to {city}', None)])
+    crumb_schema['itemListElement'][-1]['item'] = SITE + path
+    faq_list = city_faqs(ct)
+    service_schema = {
+        '@context': 'https://schema.org', '@type': 'Service', 'name': f'Construction machinery supply in {city}',
+        'serviceType': 'Construction machinery supply, delivery and service', 'url': SITE + path,
+        'provider': {'@id': SITE + '/#business'},
+        'areaServed': {'@type': 'City', 'name': city,
+                       'containedInPlace': {'@type': 'State', 'name': 'Rajasthan'}},
+    }
+    faq_schema = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq_list]}
+    picks = [BY_SLUG[s] for s in ct['picks']]
+    groups = ''.join(
+        f'<h3><a href="/{c["slug"]}/">{esc(c["title"])}</a></h3>'
+        f'<div class="grid">{"".join(card(p) for p in PRODUCTS if p["cat"] == c["id"])}</div>'
+        for c in catalog['categories'] if any(p['cat'] == c['id'] for p in PRODUCTS))
+    others = ''.join(f'<a href="/{o["slug"]}/">{esc(o["name"])}</a>' for o in CITIES if o is not ct)
+    wa = wa_link(f"Hi {BRAND}, I need a machine delivered to {city}. Please share price, freight and availability.\n{SITE}{path}")
+    return f'''{head(title, description, path, picks[0]['images'][0], ld(service_schema) + ld(faq_schema) + ld(crumb_schema))}
+<body class="has-sticky-cta">
+{HEADER}
+<main class="container about-page city-page">
+  {crumb_html}
+  <h1>Construction machinery delivered to {esc(city)}</h1>
+  <p class="lead">{BRAND} supplies contractors in {esc(city)} ({ct['hindi']}) with bar bending and cutting machines, monkey
+  hoists, suspended platforms, concrete mixers, compactors and every other machine we make, dispatched from our
+  facility in Jaipur. More than 10 contractors in {esc(city)} already work with our machines.</p>
+  <div class="facts">
+    <div><b>Same day</b><span>Dispatch from Jaipur</span></div>
+    <div><b>~{ct['km']} km</b><span>Jaipur to {esc(city)} by road</span></div>
+    <div><b>10+</b><span>Contractors in {esc(city)}</span></div>
+  </div>
+  <div class="pd-cta pd-cta-sticky city-cta">
+    <a class="btn wa" href="{esc(wa)}" target="_blank" rel="noopener">{WA_ICON} WhatsApp for {esc(city)} price</a>
+    <a class="btn primary" href="tel:{PHONE_1}">{PHONE_ICON} Call</a>
+  </div>
+
+  <h2>Machines for {esc(city)} sites</h2>
+  <p>{esc(ct['work'])} {esc(ct['fit'])}</p>
+  <div class="grid">{''.join(card(p) for p in picks)}</div>
+
+  <h2>How delivery to {esc(city)} works</h2>
+  <ol class="steps">
+    <li><b>Tell us the machine and your site.</b> WhatsApp or call with the model and your site location in or around {esc(city)}.</li>
+    <li><b>Get the price with freight.</b> We quote the machine price and the freight to your site. Freight is charged on actuals.</li>
+    <li><b>Same-day dispatch.</b> Once you confirm, machines in stock leave our Jaipur facility the same day, and we share the transport details.</li>
+    <li><b>Installation and training.</b> Our technician can come from Jaipur to your {esc(city)} site, or guide your operator over a video call.</li>
+  </ol>
+
+  <h2>Service and spares in {esc(city)}</h2>
+  <p>We make and assemble our machines in Jaipur, so spares and know-how come straight from the factory. If a machine
+  needs attention, we first troubleshoot with your operator over a video call; if it needs hands on, we send a
+  technician to your site in {esc(city)}.</p>
+
+  <h2>Every machine we deliver to {esc(city)}</h2>
+  {groups}
+
+  <h2>Questions from {esc(city)} contractors</h2>
+  <div class="pd-faq">{''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq_list)}</div>
+
+  <h2>We also deliver to</h2>
+  <div class="cat-links">{others}<a href="/#catalog">Across India</a></div>
+</main>
+{FOOTER}
+{FAB}
+</body>
+</html>
+'''
+
+
+def footer_cities():
+    links = ''.join(f'<a href="/{c["slug"]}/">{esc(c["name"])}</a>' for c in CITIES)
+    return f'\n      <div>\n        <h4>We deliver to</h4>\n        {links}\n      </div>' if CITIES else ''
+
+
 def build():
     # Homepage: inline the catalogue data, render cards and categories for search engines, add business schema
     cats_html = ''.join(
@@ -372,7 +479,9 @@ def build():
         for c in [{'id': 'all', 'label': 'All', 'icon': '/favicon-192.png'}] + catalog['categories'])
     data = json.dumps(catalog, ensure_ascii=False).replace('</', '<\\/')
     website = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': BRAND, 'url': SITE + '/'}
-    out = index
+    global FOOTER
+    FOOTER = replace_section(FOOTER, 'CITIES', footer_cities())
+    out = replace_section(index, 'CITIES', footer_cities())
     out = replace_section(out, 'SCHEMA', ld(ORG) + ld(website))
     out = replace_section(out, 'TRUST', trust_strip())
     out = replace_section(out, 'CATS', cats_html)
@@ -387,10 +496,15 @@ def build():
         (ROOT / c['slug']).mkdir(exist_ok=True)
         (ROOT / c['slug'] / 'index.html').write_text(category_page(c))
 
+    for ct in CITIES:
+        (ROOT / ct['slug']).mkdir(exist_ok=True)
+        (ROOT / ct['slug'] / 'index.html').write_text(city_page(ct))
+
     (ROOT / 'about').mkdir(exist_ok=True)
     (ROOT / 'about' / 'index.html').write_text(about_page())
 
-    urls = ['/', '/about/'] + [f"/{c['slug']}/" for c in catalog['categories']] + [f"/{p['slug']}/" for p in PRODUCTS]
+    urls = (['/', '/about/'] + [f"/{c['slug']}/" for c in catalog['categories']] + [f"/{p['slug']}/" for p in PRODUCTS]
+            + [f"/{c['slug']}/" for c in CITIES])
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
@@ -412,8 +526,15 @@ def build():
         lines += [f"- [{p['name']}]({SITE}/{p['slug']}/): {p['desc']} Also known as: {', '.join(p['aliases'])}."
                   for p in PRODUCTS if p['cat'] == c['id']]
         lines.append('')
+    if CITIES:
+        lines += ['## Delivery cities', '']
+        lines += [f"- [{c['name']}]({SITE}/{c['slug']}/): Same-day dispatch from Jaipur (about {c['km']} km by road), "
+                  f"freight on actuals, technician visits and video-call support. 10+ contractors in {c['name']} use our machines."
+                  for c in CITIES]
+        lines.append('')
     (ROOT / 'llms.txt').write_text('\n'.join(lines))
-    print(f'Built {len(PRODUCTS)} product pages, {len(catalog["categories"])} category pages, {len(urls)} URLs in sitemap.')
+    print(f'Built {len(PRODUCTS)} product pages, {len(catalog["categories"])} category pages, {len(CITIES)} city pages, '
+          f'{len(urls)} URLs in sitemap.')
 
 
 if __name__ == '__main__':
