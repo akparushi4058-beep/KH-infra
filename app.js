@@ -94,6 +94,7 @@ function openModal(p) {
   // The address bar shows the product's own page, and the phone's back button closes the sheet
   history.pushState({ product: p.slug }, '', `/${p.slug}/`);
   sheetInHistory = true;
+  if (window.khTrackProduct) window.khTrackProduct(p.name);
 }
 function pauseVideos() { M.track.querySelectorAll('video').forEach(v => v.pause()); }
 function hideSheet() {
@@ -168,24 +169,6 @@ function redirectOldLink() {
   if (p) location.replace(`/${p.slug}/`);
 }
 addEventListener('hashchange', redirectOldLink);
-
-/* GA4 click tracking — phone, WhatsApp, email, product views */
-document.addEventListener('click', function(e) {
-  if (typeof gtag !== 'function') return;
-  const a = e.target.closest('a');
-  if (a) {
-    const href = a.getAttribute('href') || '';
-    if (href.startsWith('tel:')) {
-      gtag('event', 'phone_click', { event_category: 'contact', event_label: href.replace('tel:', '') });
-    } else if (href.includes('wa.me')) {
-      gtag('event', 'whatsapp_click', { event_category: 'contact', event_label: a.textContent.trim().slice(0, 40) || 'whatsapp' });
-    } else if (href.startsWith('mailto:')) {
-      gtag('event', 'email_click', { event_category: 'contact', event_label: href.replace('mailto:', '') });
-    }
-  }
-  const card = e.target.closest('.p[data-slug]');
-  if (card) gtag('event', 'product_view', { event_category: 'catalog', event_label: card.dataset.slug });
-});
 
 /* INIT */
 redirectOldLink();
